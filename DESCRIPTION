@@ -1,0 +1,11 @@
+Package: AssessmentStats
+Title: Assessment Statistics
+Version: 1.0
+Authors@R: person("McMillen", "Daniel", email = "mcmillen@uic.edu", role = c("aut", "cre"))
+Description: Traditional and weighted assessment statistics.
+Imports: akima, locfit, methods
+License: GPL-2
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+LazyData: true
