@@ -39,7 +39,7 @@ Each value of \emph{x} is weighted by w/sum(w), and the observations are sorted 
 The Lorenz curve has the cumulative weights on the x-axis and the cumulative share of the weighted values of \emph{x} on the y-axis.
 }
 \examples{
-fit <- wgini(avdata$av,cumdata=TRUE)
+fit <- wgini(sales$av,cumdata=TRUE)
 fit$g
 cumdata <- fit$cumdata
 plot(cumdata$cumw,cumdata$cumw,type="l",lwd=3,xlab="Cumulative Share of Properties",
@@ -47,8 +47,8 @@ plot(cumdata$cumw,cumdata$cumw,type="l",lwd=3,xlab="Cumulative Share of Properti
 lines(cumdata$cumw,cumdata$cumx,lwd=3,col="red")
 legend("topleft",c("45-Degree Line","Lorenz Curve"),col=c("black","red"),lwd=2)
 
-w <- runif(nrow(avdata))
-fit <- wgini(avdata$av,weights=w,cumdata=TRUE)
+w <- runif(nrow(sales))
+fit <- wgini(sales$av,weights=w,cumdata=TRUE)
 fit$g
 cumdata <- fit$cumdata
 plot(cumdata$cumw,cumdata$cumw,type="l",lwd=3,xlab="Cumulative Share of Weights",

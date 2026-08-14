@@ -31,7 +31,7 @@ lwstat(
 
 \item{z}{The location variable or variables, typically longitude and latitude.  Can be a single variable or two variables stored as a data frame or matrix.}
 
-\item{fn}{The function used to calculate the statistic.  Tested with "avstats" and "avprd".}
+\item{fn}{The function used to calculate the statistic.  The arguments for the function must include "av" and "price".}
 
 \item{window}{Window size.   Default:  0.25.  Can also be a vector with the same dimension as \emph{target}, thereby allowing for different window
 sizes in different regions.  If \emph{window} has more than one value and \emph{target} is not specified direclty, the window size is set
@@ -84,10 +84,10 @@ The examples section shows how the list is specified.}
 \item{target}{The target points.}
 }
 \description{
-{Estimates locally weighted versions of statistics estimated usind the \emph{avstats} or \emph{avprd} command.}
+{Estimates locally weighted versions of statistics estimated using the \emph{avstats}, \emph{avprd}, \emph{aro}, or \emph{aro} command.}
 }
 \details{
-The \emph{lwstat} command estimates a locally weighted version of the \emph{avstats} or \emph{avprd} command.
+The \emph{lwstat} command estimates a locally weighted version of the \emph{avstats}, \emph{avprd}, \emph{aro}, or \emph{aro} command..
 The weights are expected to be based on geographic distance, with observations closer to the target points getting more weight.
 The variables in \emph{z} are used to form a set of kernel weights.  Target values can be provided directly
 using the results of the \emph{geotarget} command.  If the \emph{target} option is omitted, \emph{lwstat} calls
@@ -114,16 +114,19 @@ After calculating the weighted statistics at each target point, the results are 
 data set using the akima package's \emph{interpp} command.
 }
 \examples{
-fit1 <- lwstat(avdata$av,avdata$rprice,avdata[,c("longitude","latitude")],window=.9,fn="avprd")
-# Inverse probability weights using all of avfull to define weights
-avdata$lnav <- log(avdata$av)
-avfull$lnav <- log(avfull$av)
-ipvar <- ipweights(avdata$lnav,avfull$lnav,type="density",trim=0.025)
-fit2 <- lwstat(avdata$av,avdata$rprice,avdata[,c("longitude","latitude")],window=.9,
+fit1 <- lwstat(sales$av,sales$price,sales[,c("longitude","latitude")],window=.25,fn="avprd")
+# Inverse probability weights using all of nonsales to define weights
+sales$lnav <- log(sales$av)
+nonsales$lnav <- log(nonsales$av)
+ipvar <- ipweights(sales$lnav,nonsales$lnav,type="density",trim=0.01)
+fit2 <- lwstat(sales$av,sales$price,sales[,c("longitude","latitude")],window=.50,
  fn="avprd",weights=ipvar)
-# Inverse probability weights with weights based on avfull in the windows around target points.
-iplist <- list(var1=avdata$lnav,var0=avfull$lnav,type="density",trim=0.025,
-  z=avfull[,c("longitude","latitude")])
-fit3 <- lwstat(avdata$av,avdata$rprice,avdata[,c("longitude","latitude")],window=.9,
+# Inverse probability weights with weights based on nonsales in the windows around target points.
+iplist <- list(var1=sales$lnav,var0=nonsales$lnav,type="density",trim=0.01,
+  z=nonsales[,c("longitude","latitude")])
+fit3 <- lwstat(sales$av,sales$price,sales[,c("longitude","latitude")],window=.50,
  fn="avprd",args.ipweights=iplist)
+summary(fit1$stats.all)
+summary(fit2$stats.all)
+summary(fit3$stats.all)
 }

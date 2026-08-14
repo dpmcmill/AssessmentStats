@@ -48,7 +48,7 @@
 #' 
 #' 
 #' @examples
-#' z <- avdata[,c("longitude","latitude")]
+#' z <- sales[,c("longitude","latitude")]
 #' wgts <- locweights(z,z[1,])$weights
 #' 
 #' @export

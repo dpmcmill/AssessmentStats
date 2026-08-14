@@ -23,12 +23,12 @@
 #' \eqn{L = \int_0^1 av(p)dp \approx 0.5 \sum_{i=1}^n (av(p_i) - av(p_{i-1}))(p_i - p_{i-1}) }.  
 #' 
 #' @examples
-#' avsuits(avdata$av,avdata$rprice)
-#' fit <- avsuits(avdata$av,avdata$rprice,cumdata=TRUE)
+#' avsuits(sales$av,sales$price)
+#' fit <- avsuits(sales$av,sales$price,cumdata=TRUE)
 #' fit$S
 #' sdata <- fit$cumdata
 #' plot(sdata$cumprice,sdata$cumprice,type="l",lwd=3,xlab="Cumulative Share of Sale Price",
-#'   ylab="Cumulative Share of Assessed Value")
+#' ylab="Cumulative Share of Assessed Value")
 #' lines(sdata$cumprice,sdata$cumav,lwd=3,col="red")
 #' legend("topleft",c("45-Degree Line","Assessed Value"),col=c("black","red"),lwd=2)
 #' 

@@ -16,16 +16,16 @@
 #' 
 #' @return The value of E that leads to a value of \emph{optval} for the function.
 #' @examples
-#' aro(avdata$av,avdata$rprice,efn="avsuits")
-#' aro(avdata$av,avdata$rprice,efn="avgini")
-#' aro(avdata$av,avdata$rprice,efn="avprd",optval=1.0)
+#' aro(sales$av,sales$price,efn="avsuits")
+#' aro(sales$av,sales$price,efn="avgini")
+#' aro(sales$av,sales$price,efn="avprd",optval=1.0)
 #' 
 #' avreg <- function(av,price){
 #'   fit <- lm(av~price)
 #'   out <- coef(fit)[1]
 #'   return(out)
 #' }
-#' aro(avdata$av,avdata$price,efn="avreg")
+#' aro(sales$av,sales$price,efn="avreg")
 #' 
 #' ratioreg <- function(av,price){
 #'   ratio <- av/price
@@ -33,7 +33,7 @@
 #'   out <- coef(fit)[2]
 #'   return(out)
 #' }
-#' aro(avdata$av,avdata$price,efn="ratioreg")
+#' aro(sales$av,sales$price,efn="ratioreg")
 #' 
 #' @details Finds the value of E that produces a value of \emph{optval} for the \emph{avsuits}, \emph{avgini}, or \emph{avprd} function
 #' when the av term is set to \eqn{pmax(0, taxrate \times av/m - taxrate \times E)}.  

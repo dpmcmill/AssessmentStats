@@ -23,6 +23,6 @@ The COD is a measure of assessment variability.  A weighted version of the COD i
 \emph{avstats} function.  The documentation for \emph{avstats} provides more detail about the weighted version of the COD.
 }
 \examples{
-avcod(avdata$av,avdata$rprice)
+avcod(sales$av,sales$price)
 
 }

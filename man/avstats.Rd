@@ -18,7 +18,7 @@ avstats(av, price, weights, nboot = 0)
 \value{
 If \emph{weights} is missing, the formulae below apply with \emph{w} defined as \eqn{w_i = 1/n}, where \emph{n} is the number of observations.
 If \emph{weights} is specified, \eqn{w_i = weights_i/sum(weights)}. The variable \emph{ratio} = av/price.
-The variable \emph{pweights} is defined as \emph{price * weights/sum(price * weights)}, where weights has first been normalized to sum to 1.
+The variable \emph{pweights} is defined as \emph{price * weights/sum(price * weights)}, where \emph{weights} has first been normalized to sum to 1.
 
 \item{mean}{Mean = \eqn{\sum_i w_ix_i}.}
 \item{median}{Median = wmedian(ratio,weights).}
@@ -35,6 +35,6 @@ The variable \emph{pweights} is defined as \emph{price * weights/sum(price * wei
 coefficient of dispersion (COD), value-weighted COD, and price-related differential (PRD).}
 }
 \examples{
-round(avstats(avdata$av,avdata$rprice),4)
+round(avstats(sales$av,sales$price),4)
 
 }

@@ -25,6 +25,6 @@ an excessive degree of regressivity.  A weighted version of the PRD is also avai
 \emph{avstats} function.  The documentation for \emph{avstats} provides more detail about the weighted version of the PRD.
 }
 \examples{
-avprd(avdata$av,avdata$rprice)
+avprd(sales$av,sales$price)
 
 }

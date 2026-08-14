@@ -19,7 +19,7 @@ After normalizing the weights to sum to 1, the data are sorted by \emph{x} and \
 The weighted median is the value of \emph{x} for which cumsum(weights) is closest to 0.5 in the sorted data set.
 }
 \examples{
-avdata$wgt <- ipweights(avdata$ctract,avfull$ctract,type="discrete")
-wmedian(avdata$ratio,avdata$wgt)
+sales$wgt <- ipweights(sales$neigh,nonsales$neigh,type="discrete")
+wmedian(sales$ratio,sales$wgt)
 
 }

@@ -15,7 +15,7 @@
 #' x-axis, which shows the cumulative share of weights.  The y-axis variable is \emph{cumx}, which is the cumulative share of \emph{x}-values.}
 #' 
 #' @examples
-#' fit <- wgini(avdata$av,cumdata=TRUE)
+#' fit <- wgini(sales$av,cumdata=TRUE)
 #' fit$g
 #' cumdata <- fit$cumdata
 #' plot(cumdata$cumw,cumdata$cumw,type="l",lwd=3,xlab="Cumulative Share of Properties",
@@ -23,8 +23,8 @@
 #' lines(cumdata$cumw,cumdata$cumx,lwd=3,col="red")
 #' legend("topleft",c("45-Degree Line","Lorenz Curve"),col=c("black","red"),lwd=2)
 #' 
-#' w <- runif(nrow(avdata))
-#' fit <- wgini(avdata$av,weights=w,cumdata=TRUE)
+#' w <- runif(nrow(sales))
+#' fit <- wgini(sales$av,weights=w,cumdata=TRUE)
 #' fit$g
 #' cumdata <- fit$cumdata
 #' plot(cumdata$cumw,cumdata$cumw,type="l",lwd=3,xlab="Cumulative Share of Weights",

@@ -17,11 +17,11 @@
 #' are the cumulative shares of assessments and sale price.}
 #' 
 #' @examples
-#' avgini(avdata$av,avdata$rprice,cumdata=FALSE)
-#' fit <- avgini(avdata$av,avdata$rprice,cumdata=TRUE)
+#' avgini(sales$av,sales$price,cumdata=FALSE)
+#' fit <- avgini(sales$av,sales$price,cumdata=TRUE)
 #' cumdata <- fit$cumdata
 #' plot(cumdata$cumw,cumdata$cumprice,type="l",lwd=3,xlab="Cumulative Share of Properties",
-#'   ylab="Cumulative Share")
+#' ylab="Cumulative Share")
 #' lines(cumdata$cumw,cumdata$cumav,lwd=3,col="red",lty="dashed")
 #' lines(cumdata$cumw,cumdata$cumw,lwd=3,col="blue")
 #' legend("topleft",c("Price","AV","45-Degree Line"),col=c("black","red","blue"),lwd=1)

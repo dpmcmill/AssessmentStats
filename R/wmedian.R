@@ -6,18 +6,22 @@
 #' The weighted median is the value of \emph{x} for which cumsum(weights) is closest to 0.5 in the sorted data set.
 #' 
 #' @examples
-#' avdata$wgt <- ipweights(avdata$ctract,avfull$ctract,type="discrete")
-#' wmedian(avdata$ratio,avdata$wgt)
+#' sales$wgt <- ipweights(sales$neigh,nonsales$neigh,type="discrete")
+#' wmedian(sales$ratio,sales$wgt)
 #' 
 #' @export
 wmedian <- function(x,weights){
   n = length(x)
   weights <- weights/(n*mean(weights))
-  data <- data.frame(x,weights)
-  o <- order(x,weights)
-  data <- data[o,]
-  cumwgt <- cumsum(data$weights)
-  i = which.min(abs(cumwgt-.5))
-  out = data$x[i]
+  if (length(unique(weights)==1)){
+    out <- stats::median(x)
+  } else {
+    data <- data.frame(x,weights)
+    o <- order(x,weights)
+    data <- data[o,]
+    cumwgt <- cumsum(data$weights)
+    i = which.min(abs(cumwgt-.5))
+    out = data$x[i]
+  }
   return(out)
 }

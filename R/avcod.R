@@ -10,7 +10,7 @@
 #' @return  The COD value.
 #' 
 #' @examples
-#' avcod(avdata$av,avdata$rprice)
+#' avcod(sales$av,sales$price)
 #'
 #' @export
 avcod <- function(av,price,weights,nboot=0){

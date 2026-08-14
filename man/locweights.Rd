@@ -62,7 +62,7 @@ Gaussian \tab "gauss" \tab \eqn{(2\pi)^{-.5} e^{-z^2/2}}{2pi^{-.5} exp(-z^2/2)} 
 }
 }
 \examples{
-z <- avdata[,c("longitude","latitude")]
+z <- sales[,c("longitude","latitude")]
 wgts <- locweights(z,z[1,])$weights
 
 }

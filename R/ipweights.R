@@ -1,4 +1,4 @@
-#' @title Inverse Probably Weights
+#' @title Inverse Probability Weights
 #' @description Inverse probability weights for discrete and continuous variables or for propensity scores.
 #'
 #' @param var1 Values of a variable in the subsample of "treated" observations.
@@ -23,7 +23,7 @@
 #' @return The vector of weights.  
 #' 
 #' @details
-#' Inverse probability weights are defined as p0/p1, where p0 is the probability that an observation occurs in the population and p0 is
+#' Inverse probability weights are defined as p0/p1, where p0 is the probability that an observation occurs in the population and p1 is
 #' the probability that it occurs in the subset of "treated" observations.  In the assessment ratio context, the "treated" are those observations for which 
 #' assessment ratios are observed, while the population is the full assessment roll of comparable properties.
 #'
@@ -49,41 +49,44 @@
 #' and \emph{var0} is ignored.  The weights are defined as (1-\emph{var1})/\emph{var1}, transformed to sum to 1.
 #' 
 #' @examples
-#' avdata$lnav <- log(avdata$av)
+#' sales$sale <- TRUE
+#' nonsales$sale <- FALSE
+#' # ipweights option var1 has "treated" -- sales.
+#' # ipweights option var0 has both "treated" and "non-"treated" -- sales AND non-sales
+#' table(sales$taxkey%in%nonsales$taxkey)
+#' avfull <- rbind(nonsales,sales[,names(nonsales)])
+#' sales$lnav <- log(sales$av)
 #' avfull$lnav <- log(avfull$av)
-#' avdata$wgt1 <- ipweights(avdata$ctract,avfull$ctract,type="discrete")
-#' avdata$wgt2 <- ipweights(avdata$lnav,avfull$lnav,type="continuous",trim=0.025,trimzero=TRUE)
-#' avdata$wgt3 <- ipweights(avdata$lnav,avfull$lnav,type="density",trim=0.025,trimzero=TRUE)
-#' avfull$sale <- avfull$pin%in%avdata$pin
+#' sales$wgt1 <- ipweights(sales$geoid20,avfull$geoid20,type="discrete")
+#' sales$wgt2 <- ipweights(sales$lnav,avfull$lnav,type="continuous",trim=0.01,trimzero=TRUE)
+#' sales$wgt3 <- ipweights(sales$lnav,avfull$lnav,type="density",trim=0.01,trimzero=TRUE)
+#' avfull$sale <- avfull$taxkey%in%sales$taxkey
 #' avfull$lnav2 <- (avfull$lnav^2)/10
 #' avfull$lnav3 <- (avfull$lnav^3)/100
 #' fit1 <- glm(sale~lnav+lnav2+lnav3,family=binomial(link="probit"),data=avfull)
 #' summary(fit1)
 #' avfull$p1 <- fitted(fit1)
-#' fit2 <- glm(sale~lnav+lnav2+lnav3+factor(ctract),family=binomial(link="probit"),data=avfull)
+#' fit2 <- glm(sale~lnav+lnav2+lnav3+factor(neigh),family=binomial(link="probit"),data=avfull)
 #' summary(fit2)
 #' avfull$p2 <- fitted(fit2)
-#' avdata <- merge(avdata,avfull[,c("pin","p1","p2")],by="pin")
-#' avdata$wgt4 <- ipweights(avdata$p1,avfull$p1,type="propensity",trim=0.025,trimzero=TRUE)
-#' avdata$wgt5 <- ipweights(avdata$p2,avfull$p2,type="propensity",trim=0.025,trimzero=TRUE)
-#' o <- order(avdata$lnav)
-#' avdata <- avdata[o,]
-
-#' plot(avdata$lnav,1000*avdata$wgt2,xlab="Log AV",ylab="1000 x Weight",
-#'   ylim=1000*range(avdata[,c("wgt2","wgt3","wgt4")]))
-#' lines(avdata$lnav,1000*avdata$wgt3,type="l",lwd=3,col="red")
-#' lines(avdata$lnav,1000*avdata$wgt4,type="l",lwd=3,col="blue")
+#' sales <- merge(sales,avfull[,c("taxkey","p1","p2")],by="taxkey")
+#' sales$wgt4 <- ipweights(sales$p1,avfull$p1,type="propensity",trim=0.01,trimzero=TRUE)
+#' sales$wgt5 <- ipweights(sales$p2,avfull$p2,type="propensity",trim=0.01,trimzero=TRUE)
+#' o <- order(sales$lnav)
+#' sales <- sales[o,]
+#' plot(sales$lnav,1000*sales$wgt2,xlab="Log AV",ylab="1000 x Weight",
+#'   ylim=1000*range(sales[,c("wgt2","wgt3","wgt4")]))
+#' lines(sales$lnav,1000*sales$wgt3,type="l",lwd=3,col="red")
+#' lines(sales$lnav,1000*sales$wgt4,type="l",lwd=3,col="blue")
 #' legend("topright",c("Continuous","Density","Propensity"),lwd=2,
 #'   col=c("black","red","blue"))
-
-#' summary(avdata[,c("wgt1","wgt2","wgt3","wgt4","wgt5")])
-#' round(avstats(avdata$av,avdata$price),5)
-#' round(avstats(avdata$av,avdata$price,weights=avdata$wgt1),5)
-#' round(avstats(avdata$av,avdata$price,weights=avdata$wgt2),5)
-#' round(avstats(avdata$av,avdata$price,weights=avdata$wgt3),5)
-#' round(avstats(avdata$av,avdata$price,weights=avdata$wgt4),5)
-#' round(avstats(avdata$av,avdata$price,weights=avdata$wgt5),5)
-
+#' summary(sales[,c("wgt1","wgt2","wgt3","wgt4","wgt5")])
+#' round(avstats(sales$av,sales$price),5)
+#' round(avstats(sales$av,sales$price,weights=sales$wgt1),5)
+#' round(avstats(sales$av,sales$price,weights=sales$wgt2),5)
+#' round(avstats(sales$av,sales$price,weights=sales$wgt3),5)
+#' round(avstats(sales$av,sales$price,weights=sales$wgt4),5)
+#' round(avstats(sales$av,sales$price,weights=sales$wgt5),5)
 #' 
 #' @export
 ipweights <- function(var1,var0,type,brks,args1,args0,trim=0,trimzero=TRUE){

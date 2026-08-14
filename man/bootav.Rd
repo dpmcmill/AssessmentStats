@@ -39,14 +39,14 @@ the results of various \emph{AssessmentStats} comands.  Bootstrap confidence int
 using the normal percentile method and under the assumption that the statistics are normally distributed.
 }
 \examples{
-bootav(avdata$av,avdata$rprice,fn="avstats")
-bootav(avdata$av,avdata$rprice,fn="avprd")
-bootav(avdata$av,avdata$rprice,fn="avgini")
-bootav(avdata$av,avdata$rprice,fn="avsuits")
+bootav(sales$av,sales$price,fn="avstats")
+bootav(sales$av,sales$price,fn="avprd")
+bootav(sales$av,sales$price,fn="avgini")
+bootav(sales$av,sales$price,fn="avsuits")
 \dontrun{
-bootav(avdata$av,avdata$rprice,fn="aro",efn="avsuits")
-bootav(avdata$av,avdata$rprice,fn="aro",efn="avprd",optval=1)
-bootav(avdata$av,avdata$rprice,fn="aro",efn="avgini")
+bootav(sales$av,sales$price,fn="aro",efn="avsuits")
+bootav(sales$av,sales$price,fn="aro",efn="avprd",optval=1)
+bootav(sales$av,sales$price,fn="aro",efn="avgini")
 }
 
 }

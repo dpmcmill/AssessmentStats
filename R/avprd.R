@@ -12,7 +12,7 @@
 #' @return  The PRD value.
 #' 
 #' @examples
-#' avprd(avdata$av,avdata$rprice)
+#' avprd(sales$av,sales$price)
 #'
 #' @export
 avprd <- function(av,price,weights,nboot=0){
